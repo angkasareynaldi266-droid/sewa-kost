@@ -1,0 +1,35 @@
+# --- Environment / secrets ---
+.env
+**/.env
+
+# --- Model Dlib (besar, unduh manual) ---
+face-service/models/*.dat
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# --- PHP / Composer ---
+/web-php/vendor/
+composer.lock
+
+# --- Upload runtime (foto kamar contoh boleh di-keep manual) ---
+web-php/public/uploads/**/*
+!web-php/public/uploads/**/.gitkeep
+
+# --- Sampel & hasil evaluasi ---
+tools/samples/*
+!tools/samples/.gitkeep
+
+# --- OS / editor ---
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# --- Logs ---
+*.log

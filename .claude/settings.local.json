@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($paths = @\\(\"C:\\\\xampp\\\\php\\\\php.exe\",\"C:\\\\xampp8\\\\php\\\\php.exe\",\"php\"\\); foreach\\($p in $paths\\){ try { $v = & $p -v 2>$null; if\\($v\\){ \"FOUND: $p\"; $v[0]; break } } catch {} })",
+      "PowerShell(& \"C:\\\\xampp\\\\php\\\\php.exe\" -r \"echo password_hash\\('resepsionis123', PASSWORD_BCRYPT\\);\")",
+      "PowerShell($mysql = \"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\"; if\\(Test-Path $mysql\\){ \"mysql ada\"; & $mysql -u root -e \"SELECT VERSION\\(\\);\" } else { \"mysql.exe tidak ditemukan\" })",
+      "PowerShell($mysql = \"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\"; $ok=$false; for\\($i=0;$i -lt 10;$i++\\){ $r = & $mysql -u root -e \"SELECT 1;\" 2>$null; if\\($?\\){ $ok=$true; break }; Start-Sleep -Milliseconds 800 }; if\\($ok\\){ \"MySQL UP\"; & $mysql -u root -e \"SELECT VERSION\\(\\);\" } else { \"MySQL belum siap\" })",
+      "PowerShell($mysql = \"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\"; cmd /c \"`\"$mysql`\" -u root < `\"C:\\\\SEWA KOST\\\\database\\\\schema.sql`\"\"; if\\($?\\){ \"schema.sql OK\" }; cmd /c \"`\"$mysql`\" -u root < `\"C:\\\\SEWA KOST\\\\database\\\\seed.sql`\"\"; if\\($?\\){ \"seed.sql OK\" })",
+      "PowerShell($mysql = \"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\"; & $mysql -u root -e \"SHOW DATABASES;\"; \"---- tabel di bantaran_kost \\(jika ada\\) ----\"; & $mysql -u root -e \"USE bantaran_kost; SHOW TABLES;\" 2>$null)",
+      "PowerShell($mysql = \"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\"; \"== Tabel ==\"; & $mysql -u root -e \"USE bantaran_kost; SHOW TABLES;\"; \"== Users ==\"; & $mysql -u root -e \"USE bantaran_kost; SELECT id,nama,email,role FROM users;\"; \"== Kamar ==\"; & $mysql -u root -e \"USE bantaran_kost; SELECT id,nomor_kamar,lantai,harga_bulanan,status FROM kamar;\"; \"== Verifikasi password hash ==\"; & \"C:\\\\xampp\\\\php\\\\php.exe\" -r \"$h='`$2y`$10`$IBx1C7BayPlU9bn/a1lRxOwFY0Yq22f9GYbuYTNgfSjS6Kp2gK9qW'; echo password_verify\\('resepsionis123',$h\\)?'HASH VALID \\(login OK\\)':'HASH GAGAL';\")",
+      "PowerShell(Get-Process *)"
+    ]
+  }
+}
